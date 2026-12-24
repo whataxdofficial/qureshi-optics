@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App structure
+- Use TanStack Start file routes with shared layout in the root; this preserves server-rendered navigation.
+- Use semantic monochrome design tokens in src/styles.css; this keeps the shop’s visual direction consistent.
