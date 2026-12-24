@@ -8,6 +8,8 @@ import round from '../../public/assets/round.asset.json';
 import tortoise from '../../public/assets/tortoise.asset.json';
 import aviator from '../../public/assets/aviator.asset.json';
 import loop from '../../public/assets/loop.asset.json';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
+import { PrescriptionForm } from '@/components/PrescriptionForm';
 
 const products = [
   { name: 'The Everyday Classic', type: 'Eyeglasses', detail: 'Black acetate · Rectangular', image: classic.url, tag: 'EVERYDAY ESSENTIAL', description: 'A clean, confident silhouette that goes with everything. Explore this classic style with our team and find a frame that fits you.' },
@@ -63,6 +65,6 @@ function Index() {
     </main>
     <footer><a className="wordmark" href="#"><Glasses strokeWidth={1.4} size={34} /><span>QURESHI<span className="wordmark-small">O P T I C S</span></span></a><p>Clear vision. Individual style.</p><span>© 2026 Qureshi Optics</span></footer>
     {ready && <a className="floating-contact" href={whatsapp()} target="_blank" rel="noreferrer" aria-label="Message Qureshi Optics on WhatsApp"><MessageCircle size={23} /></a>}
-    <Dialog open={!!selected} onOpenChange={open => { if (!open) setSelected(null); }}><DialogContent className="product-dialog">{selected && <><img src={selected.image} alt={selected.name} /><span className="eyebrow">{selected.type}</span><DialogTitle>{selected.name}</DialogTitle><DialogDescription>{selected.description}</DialogDescription><p className="dialog-detail"><Check size={15} /> {selected.detail}</p><p className="dialog-note">Illustrative style. Contact us for actual stock and pricing.</p><a className="button button-dark" href={whatsapp(selected.name)} target="_blank" rel="noreferrer"><MessageCircle size={17} /> Ask about this style <ArrowUpRight size={17} /></a></>}</DialogContent></Dialog>
+    <Dialog open={!!selected} onOpenChange={open => { if (!open) setSelected(null); }}><DialogContent className="product-dialog">{selected && <><img src={selected.image} alt={selected.name} /><span className="eyebrow">{selected.type}</span><DialogTitle>{selected.name}</DialogTitle><DialogDescription>{selected.description}</DialogDescription><Tabs defaultValue="details"><TabsList className="w-full"><TabsTrigger value="details" className="flex-1">Frame details</TabsTrigger><TabsTrigger value="prescription" className="flex-1">Your prescription</TabsTrigger></TabsList><TabsContent value="details"><p className="dialog-detail"><Check size={15} /> {selected.detail}</p><p className="dialog-note">Illustrative style. Contact us for actual stock and pricing.</p><a className="button button-dark" href={whatsapp(selected.name)} target="_blank" rel="noreferrer"><MessageCircle size={17} /> Ask about this style <ArrowUpRight size={17} /></a></TabsContent><TabsContent value="prescription"><PrescriptionForm key={selected.name} product={selected.name} /></TabsContent></Tabs></>}</DialogContent></Dialog>
   </>;
 }

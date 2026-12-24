@@ -165,3 +165,18 @@ html { scroll-behavior: smooth; scroll-padding-top: 35px; } body { margin: 0; fo
 @media(max-width:900px) { .main-nav { gap:18px; } .header-contact { display:none; } h1 { font-size:56px; } .hero { height:550px; } .section-heading p { display:none; } .product-grid { gap:12px; } .product-tag { font-size:6px; left:10px; } .product-info h3 { font-size:13px; } .benefits>div { gap:8px; font-size:9px; } .story-copy { padding:35px; } .contact { padding:55px 6%; } }
 @media(max-width:600px) { .announcement { font-size:8px; gap:6px; } .site-header { height:80px; } .wordmark { font-size:18px; } .wordmark svg { width:32px; } .mobile-menu { display:block; } .main-nav { display:none; position:absolute; top:114px; left:0; right:0; padding:25px; background:var(--background); z-index:30; } .main-nav.is-open { display:flex; flex-direction:column; } .hero { margin:0 12px; height:620px; } .hero-image,.hero-video { object-position:65% center; } .hero-shade { background:linear-gradient(0deg,var(--hero-overlay),var(--hero-overlay)); } .hero-copy { padding:215px 7% 25px; } h1 { font-size:43px; letter-spacing:-2px; margin:20px 0; } .hero-copy p { font-size:12px; } .hero-copy .button { margin-top:22px; } .hero-footnote { display:none; } .hero-bottom { font-size:6px; bottom:20px; } .benefits { grid-template-columns:1fr 1fr; gap:24px 0; padding:24px 0; } .benefits>div { font-size:9px; } .benefits>div:nth-child(2) { border:0; } .benefits svg { width:20px; } .collection { padding:45px 0; } h2 { font-size:28px; } .eyebrow { font-size:8px; } .collection-note { display:none; } .filters { width:100%; } .filters button { flex:1; padding:10px 12px; } .product-grid { grid-template-columns:1fr 1fr; gap:20px 13px; } .product-tag { top:11px; } .product-info p { font-size:9px; } .collection-footer { flex-direction:column; align-items:start; font-size:9px; line-height:1.8; } .story { grid-template-columns:1fr; margin-bottom:40px; } .story-image { height:270px; } .story-copy { padding:30px; } .story-copy h2 { font-size:31px; } .contact { flex-direction:column; align-items:start; padding:45px 7%; } .contact h2 { font-size:31px; } .contact-actions { align-items:start; margin-top:12px; } footer { flex-wrap:wrap; padding:30px 0; } footer p { display:none; } footer>span { font-size:9px; } .floating-contact { right:15px; bottom:15px; width:43px; height:43px; } }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none!important; animation:none!important; } }
+
+.product-dialog { max-height:90dvh; overflow-y:auto; }
+.product-dialog>img { height:150px; }
+.prescription-form { display:grid; gap:15px; }
+.prescription-intro,.prescription-help { font-size:11px; line-height:1.6; }
+.prescription-form fieldset { border:1px solid var(--border); padding:12px; min-width:0; }
+.prescription-form legend { padding:0 5px; font-size:12px; font-weight:600; }
+.prescription-fields { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+.prescription-fields label { display:block; font-size:10px; margin-bottom:6px; }
+.prescription-fields input { font-size:12px; padding:6px; border-radius:0; }
+.prescription-error { font-size:10px; font-weight:600; line-height:1.5; margin-top:5px; }
+.prescription-review { border:1px solid var(--border); background:var(--secondary); padding:15px; display:grid; gap:12px; }
+.prescription-review h3 { font-size:13px; font-weight:600; }
+.prescription-review p { white-space:pre-wrap; font-size:11px; line-height:1.7; }
+.prescription-review span { font-size:10px; line-height:1.6; }
