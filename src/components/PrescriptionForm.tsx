@@ -20,6 +20,6 @@ export function PrescriptionForm({ product }: { product: string }) {
     })}</div></fieldset>)}
     <p className="prescription-help">SPH: −20 to −1 or +1 to +20, in 0.25 steps. CYL: optional, −20 to +20. Axis: 0–180°, required for non-zero cylinder.</p>
     <button className="button button-dark" type="submit">Review prescription</button>
-    {message && <div className="prescription-review" role="status"><h3>Check your prescription</h3><p>{message}</p><span>Continuing opens WhatsApp with these eye details addressed to Qureshi Optics (0330 4064039). Press Send in WhatsApp to submit. This website does not save your prescription.</span><a className="button button-dark" href={`https://wa.me/923304064039?text=${encodeURIComponent(message)}`} target="_blank" rel="noreferrer">Continue to WhatsApp</a></div>}
+    {message && <div className="prescription-review" role="status"><h3>Check your prescription</h3><p>{message}</p><span>Continuing opens WhatsApp with these eye details addressed to Qureshi Optics (0332 4185663). Press Send in WhatsApp to submit. This website does not save your prescription.</span><a className="button button-dark" href={`https://wa.me/923324185663?text=${encodeURIComponent(message)}`} target="_blank" rel="noreferrer">Continue to WhatsApp</a></div>}
   </form>;
 }
