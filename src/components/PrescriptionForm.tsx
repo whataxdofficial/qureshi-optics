@@ -1,18 +1,25 @@
 import { useState } from 'react';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
-import { prescriptionSchema, prescriptionMessage } from '@/lib/prescription';
+import { lensOptions, prescriptionSchema, prescriptionMessage } from '@/lib/prescription';
 
 export function PrescriptionForm({ product }: { product: string }) {
   const [values, setValues] = useState({ right: { sphere: '', cylinder: '', axis: '' }, left: { sphere: '', cylinder: '', axis: '' } });
+  const [lenses, setLenses] = useState<string[]>([]);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [message, setMessage] = useState('');
+  const toggleLens = (option: string, checked: boolean) => {
+    setLenses(previous => checked ? [...previous, option] : previous.filter(value => value !== option));
+    setMessage('');
+  };
   return <form className="prescription-form" noValidate onSubmit={event => {
     event.preventDefault();
     const result = prescriptionSchema.safeParse(values);
     if (!result.success) { setErrors(Object.fromEntries(result.error.issues.map(issue => [issue.path.join('.'), issue.message]))); setMessage(''); return; }
-    setErrors({}); setMessage(prescriptionMessage(product, result.data));
+    setErrors({}); setMessage(prescriptionMessage(product, result.data, lenses));
   }}>
     <p className="prescription-intro">Copy the numbers from your existing prescription. Do not guess your lens power.</p>
+    <fieldset className="lens-fieldset"><legend>Lens options</legend><p className="prescription-help">Choose any lens types you want to ask about.</p><div className="lens-choice-grid">{lensOptions.map(option => <label className="lens-choice" key={option} htmlFor={`lens-${option}`}><Checkbox id={`lens-${option}`} checked={lenses.includes(option)} onCheckedChange={checked => toggleLens(option, checked === true)} /><span>{option}</span></label>)}</div></fieldset>
     {(['right', 'left'] as const).map(side => <fieldset key={side}><legend>{side === 'right' ? 'Right eye (OD)' : 'Left eye (OS)'}</legend><div className="prescription-fields">{(['sphere', 'cylinder', 'axis'] as const).map(field => {
       const id = `${side}-${field}`;
       const error = errors[`${side}.${field}`];

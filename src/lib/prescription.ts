@@ -1,4 +1,7 @@
 import { z } from 'zod';
+
+export const lensOptions = ['Blue Cut', 'Photo Gray', 'Hydrophobic', 'Multi Coat', 'Simple Plastic', 'Simple Glass'] as const;
+const lensSelection = z.array(z.enum(lensOptions)).max(lensOptions.length);
 const numberText = z.string().trim().max(8).regex(/^[+-]?\d+(\.\d{1,2})?$/, 'Enter a valid number.').transform(Number).refine(Number.isFinite, 'Enter a valid number.');
 const quarter = (n: number) => Number.isInteger(n * 4);
 const sphere = numberText.refine(n => Math.abs(n) >= 1 && Math.abs(n) <= 20 && quarter(n), 'Power must be -20 to -1 or +1 to +20 in 0.25 steps.');
@@ -11,10 +14,11 @@ const eye = z.object({ sphere, cylinder, axis }).superRefine((data, ctx) => {
 export const prescriptionSchema = z.object({ right: eye, left: eye });
 export type Prescription = z.output<typeof prescriptionSchema>;
 export const formatPower = (n: number) => `${n > 0 ? '+' : ''}${n.toFixed(2)}`;
-export function prescriptionMessage(product: string, data: Prescription) {
+export function prescriptionMessage(product: string, data: Prescription, lenses: string[] = []) {
   const valid = prescriptionSchema.parse(dataToInput(data));
+  const selectedLenses = lensSelection.parse(lenses);
   const line = (label: string, eye: Prescription['right']) => `${label}: SPH ${formatPower(eye.sphere)}, CYL ${eye.cylinder === '' ? 'Not supplied' : formatPower(eye.cylinder)}, AXIS ${eye.axis === '' ? 'Not applicable' : `${eye.axis}°`}`;
-  return `Hello Qureshi Optics! I am interested in ${z.string().trim().min(1).max(100).parse(product)}.\nMy prescription:\n${line('Right eye (OD)', valid.right)}\n${line('Left eye (OS)', valid.left)}\nPlease confirm lens options, availability, and pricing. This is an enquiry, not a confirmed order.`;
+  return `Hello Qureshi Optics! I am interested in ${z.string().trim().min(1).max(100).parse(product)}.\nLens options: ${selectedLenses.length > 0 ? selectedLenses.join(', ') : 'Not selected'}\nMy prescription:\n${line('Right eye (OD)', valid.right)}\n${line('Left eye (OS)', valid.left)}\nPlease confirm lens options, availability, and pricing. This is an enquiry, not a confirmed order.`;
 }
 function dataToInput(data: Prescription) {
   const convert = (value: Prescription['right']) => ({ sphere: String(value.sphere), cylinder: String(value.cylinder), axis: String(value.axis) });
