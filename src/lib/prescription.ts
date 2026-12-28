@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 export const lensOptions = ['Blue Cut', 'Photo Gray', 'Hydrophobic', 'Multi Coat', 'Simple Plastic', 'Simple Glass'] as const;
-const lensSelection = z.array(z.enum(lensOptions)).max(lensOptions.length);
+const lensSelection = z.array(z.enum(lensOptions)).max(1, 'Choose only one lens option.');
 const numberText = z.string().trim().max(8).regex(/^[+-]?\d+(\.\d{1,2})?$/, 'Enter a valid number.').transform(Number).refine(Number.isFinite, 'Enter a valid number.');
 const quarter = (n: number) => Number.isInteger(n * 4);
 const sphere = numberText.refine(n => Math.abs(n) >= 1 && Math.abs(n) <= 20 && quarter(n), 'Power must be -20 to -1 or +1 to +20 in 0.25 steps.');

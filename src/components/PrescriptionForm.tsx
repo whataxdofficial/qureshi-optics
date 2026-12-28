@@ -1,26 +1,23 @@
 import { useState } from 'react';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { lensOptions, prescriptionSchema, prescriptionMessage } from '@/lib/prescription';
 
 export function PrescriptionForm({ product }: { product: string }) {
   const [values, setValues] = useState({ right: { sphere: '', cylinder: '', axis: '' }, left: { sphere: '', cylinder: '', axis: '' }, rightNear: { sphere: '', cylinder: '', axis: '' }, leftNear: { sphere: '', cylinder: '', axis: '' } });
   const [nearEnabled, setNearEnabled] = useState({ right: false, left: false });
-  const [lenses, setLenses] = useState<string[]>([]);
+  const [lens, setLens] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [message, setMessage] = useState('');
-  const toggleLens = (option: string, checked: boolean) => {
-    setLenses(previous => checked ? [...previous, option] : previous.filter(value => value !== option));
-    setMessage('');
-  };
   return <form className="prescription-form" noValidate onSubmit={event => {
     event.preventDefault();
     const result = prescriptionSchema.safeParse({ right: values.right, left: values.left, ...(nearEnabled.right ? { rightNear: values.rightNear } : {}), ...(nearEnabled.left ? { leftNear: values.leftNear } : {}) });
     if (!result.success) { setErrors(Object.fromEntries(result.error.issues.map(issue => [issue.path.join('.'), issue.message]))); setMessage(''); return; }
-    setErrors({}); setMessage(prescriptionMessage(product, result.data, lenses));
+    setErrors({}); setMessage(prescriptionMessage(product, result.data, lens ? [lens] : []));
   }}>
     <p className="prescription-intro">Copy the numbers from your existing prescription. Do not guess your lens power.</p>
-    <fieldset className="lens-fieldset"><legend>Lens options</legend><p className="prescription-help">Choose any lens types you want to ask about.</p><div className="lens-choice-grid">{lensOptions.map(option => <label className="lens-choice" key={option} htmlFor={`lens-${option}`}><Checkbox id={`lens-${option}`} checked={lenses.includes(option)} onCheckedChange={checked => toggleLens(option, checked === true)} /><span>{option}</span></label>)}</div></fieldset>
+    <fieldset className="lens-fieldset"><legend>Lens options</legend><p className="prescription-help">Choose one lens option. Selecting another replaces your previous choice.</p><RadioGroup className="lens-choice-grid" aria-label="Lens options" value={lens} onValueChange={option => { setLens(option); setMessage(''); }}>{lensOptions.map(option => <label className="lens-choice" key={option} htmlFor={`lens-${option}`}><RadioGroupItem id={`lens-${option}`} value={option} /><span>{option}</span></label>)}</RadioGroup></fieldset>
     <p className="prescription-help">Enter your distance (duur) prescription below. If an eye also has a separate near (nazdeek) prescription, enable it for that eye. Copy full near values from your prescription, not an ADD value; we do not calculate them.</p>
     {(['right', 'left'] as const).map(side => {
       const label = side === 'right' ? 'Right' : 'Left';
