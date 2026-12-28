@@ -1,5 +1,4 @@
 # Current work
-- [x] Replace sample product imagery with the uploaded single-frame photos.
-- [x] Crop the multi-frame catalog sheets into additional product cards.
-- [x] Add the six lens options to product details and prescription enquiries.
-- [x] Test product browsing, lens selection, and the WhatsApp prescription message.
+- [x] Replace product-photo backgrounds with one simple, clean style.
+- [x] Remove the shop-story section and in-store/visit wording for a shopping-focused page.
+- [x] Check the cleaned products, shopping flow, and mobile layout.
