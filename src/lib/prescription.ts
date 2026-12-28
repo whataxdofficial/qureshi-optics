@@ -11,16 +11,17 @@ const eye = z.object({ sphere, cylinder, axis }).superRefine((data, ctx) => {
   if (data.cylinder !== '' && data.cylinder !== 0 && data.axis === '') ctx.addIssue({ code: 'custom', path: ['axis'], message: 'Enter the axis for this cylinder.' });
   if ((data.cylinder === '' || data.cylinder === 0) && data.axis !== '') ctx.addIssue({ code: 'custom', path: ['axis'], message: 'Only enter axis when cylinder is non-zero.' });
 });
-export const prescriptionSchema = z.object({ right: eye, left: eye });
+export const prescriptionSchema = z.object({ right: eye, left: eye, rightNear: eye.optional(), leftNear: eye.optional() });
 export type Prescription = z.output<typeof prescriptionSchema>;
 export const formatPower = (n: number) => `${n > 0 ? '+' : ''}${n.toFixed(2)}`;
 export function prescriptionMessage(product: string, data: Prescription, lenses: string[] = []) {
   const valid = prescriptionSchema.parse(dataToInput(data));
   const selectedLenses = lensSelection.parse(lenses);
   const line = (label: string, eye: Prescription['right']) => `${label}: SPH ${formatPower(eye.sphere)}, CYL ${eye.cylinder === '' ? 'Not supplied' : formatPower(eye.cylinder)}, AXIS ${eye.axis === '' ? 'Not applicable' : `${eye.axis}°`}`;
-  return `Hello Qureshi Optics! I am interested in ${z.string().trim().min(1).max(100).parse(product)}.\nLens options: ${selectedLenses.length > 0 ? selectedLenses.join(', ') : 'Not selected'}\nMy prescription:\n${line('Right eye (OD)', valid.right)}\n${line('Left eye (OS)', valid.left)}\nPlease confirm lens options, availability, and pricing. This is an enquiry, not a confirmed order.`;
+  const nearLines = [valid.rightNear ? line('Right eye (OD) — Near (Nazdeek)', valid.rightNear) : '', valid.leftNear ? line('Left eye (OS) — Near (Nazdeek)', valid.leftNear) : ''].filter(Boolean);
+  return `Hello Qureshi Optics! I am interested in ${z.string().trim().min(1).max(100).parse(product)}.\nLens options: ${selectedLenses.length > 0 ? selectedLenses.join(', ') : 'Not selected'}\nMy prescription — Distance (Duur):\n${line('Right eye (OD)', valid.right)}\n${line('Left eye (OS)', valid.left)}${nearLines.length ? `\nNear (Nazdeek) prescription:\n${nearLines.join('\n')}` : ''}\nPlease confirm lens options, availability, and pricing. This is an enquiry, not a confirmed order.`;
 }
 function dataToInput(data: Prescription) {
   const convert = (value: Prescription['right']) => ({ sphere: String(value.sphere), cylinder: String(value.cylinder), axis: String(value.axis) });
-  return { right: convert(data.right), left: convert(data.left) };
+  return { right: convert(data.right), left: convert(data.left), ...(data.rightNear ? { rightNear: convert(data.rightNear) } : {}), ...(data.leftNear ? { leftNear: convert(data.leftNear) } : {}) };
 }
