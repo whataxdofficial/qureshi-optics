@@ -1,4 +1,6 @@
 # Current work
+- [x] Allow only one lens option and verify the prescription enquiry.
+- [ ] Hide the Lovable badge — publishing setting requires an editor role on a Pro plan or higher; no CSS workaround added.
 - [x] Add optional near numbers separately for each eye and include them in WhatsApp.
 - [x] Test distance-only and distance-plus-near prescriptions on desktop and mobile.
 - [x] Replace product-photo backgrounds with one simple, clean style.
